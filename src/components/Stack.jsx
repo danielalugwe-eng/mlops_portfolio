@@ -2,26 +2,10 @@ import { motion } from 'framer-motion';
 import './Stack.css';
 
 const CATEGORIES = [
-  {
-    label: 'ML & Deep Learning',
-    color: '#6366f1',
-    items: ['Python', 'PyTorch', 'scikit-learn', 'ONNX Runtime', 'NumPy', 'pandas', 'XGBoost', 'CatBoost'],
-  },
-  {
-    label: 'MLOps & Deployment',
-    color: '#2dd4bf',
-    items: ['MLflow', 'Docker', 'FastAPI', 'Streamlit', 'Git', 'GitHub', 'DuckDB', 'REST APIs'],
-  },
-  {
-    label: 'Data & Analytics',
-    color: '#f59e0b',
-    items: ['SQL', 'Jupyter Notebooks', 'matplotlib', 'seaborn', 'Feature Engineering', 'Cross-validation'],
-  },
-  {
-    label: 'Practices',
-    color: '#4ade80',
-    items: ['Experiment Tracking', 'Model Versioning', 'Quality Gates', 'Containerised Pipelines', 'Inference Optimisation', 'Reproducibility'],
-  },
+  { label: 'Languages and data', color: '#6366f1', items: ['Python', 'SQL', 'DuckDB'] },
+  { label: 'Machine learning', color: '#2dd4bf', items: ['scikit-learn', 'Model evaluation', 'Time-based validation'] },
+  { label: 'Application development', color: '#f59e0b', items: ['FastAPI', 'Streamlit', 'Retrieval with source references'] },
+  { label: 'Experimentation and operations', color: '#4ade80', items: ['Data-quality checks', 'Drift-report code'] },
 ];
 
 export default function Stack() {
@@ -34,12 +18,9 @@ export default function Stack() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.5 }}
         >
-          <span className="section-label">Technical Stack</span>
-          <h2 className="section-title">Tools & Technologies</h2>
-          <p className="section-sub">
-            Production ML systems built with a focused, battle-tested stack across the full
-            machine learning lifecycle.
-          </p>
+          <span className="section-label">Selected Toolkit</span>
+          <h2 className="section-title">Tools used in selected projects</h2>
+          <p className="section-sub">These tools appear in the projects above. The implementation and level of use vary by project.</p>
         </motion.div>
 
         <div className="stack-grid">

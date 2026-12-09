@@ -1,113 +1,59 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, GitBranch, Eye, Zap, BarChart2, Map, FileText } from 'lucide-react';
+import { GitBranch, Zap, BarChart2, Map, Database } from 'lucide-react';
 import './Projects.css';
 
 const PROJECTS = [
   {
-    id: 'fruit-vision',
-    icon: <Eye size={22} />,
-    color: '#6366f1',
-    color2: '#2dd4bf',
-    status: 'Production Ready',
-    title: 'Fruit Vision',
-    subtitle: 'Real-Time Freshness Detector',
-    description:
-      'A production-oriented computer vision pipeline that classifies 6 fruits across fresh and stale states (12 classes). Built with transfer learning on ImageNet backbones, exported to ONNX for fast cross-platform inference, with both Streamlit UI and live webcam overlay.',
-    highlights: [
-      'MobileNetV2 ~92-95% | EfficientNet-B0 ~94-97% | ResNet50 ~95-98% accuracy',
-      'ONNX export for production inference at ~30 FPS on CPU',
-      'Streamlit interactive demo + real-time webcam overlay',
-      'REST API via FastAPI, containerised with Docker',
-    ],
-    tags: ['PyTorch', 'ONNX Runtime', 'Streamlit', 'FastAPI', 'Docker', 'Transfer Learning'],
-    github: 'https://github.com/danielalugwe-eng/',
-  },
-  {
-    id: 'ev-prediction',
+    id: 'motor-pump-assistant',
     icon: <Zap size={22} />,
-    color: '#f59e0b',
-    color2: '#4ade80',
-    status: 'Complete',
-    title: 'EV Range Prediction',
-    subtitle: 'Electric Vehicle Performance ML',
-    description:
-      'Designed and evaluated multiple regression models to estimate electric vehicle range using vehicle specification data. Lasso regression achieved the strongest predictive stability after extensive feature engineering, preprocessing pipelines, and cross-validation.',
-    highlights: [
-      'Lasso regression achieved best RMSE among all models tested',
-      'Compared: Elastic Net, Ridge, XGBoost, CatBoost',
-      'Feature engineering pipeline with scikit-learn',
-      'Cross-validation to ensure model robustness',
-    ],
-    tags: ['scikit-learn', 'Python', 'pandas', 'NumPy', 'Jupyter', 'Docker'],
-    github: 'https://github.com/danielalugwe-eng/',
+    color: '#ef4444',
+    status: 'Independent project',
+    title: 'Motor Pump Diagnostic Assistant',
+    subtitle: 'Vibration classification and equipment-manual search',
+    description: 'I built an independent diagnostic assistant with two paths: vibration-based fault classification and search across equipment-manual passages. A FastAPI service exposes the functions, and a Streamlit interface brings them together. Search results can include source references so a reader can check the manual text behind a response.',
+    highlights: ['Includes stratified cross-validation and a random row holdout for classification', 'Code includes drift reports; independent recording-level and field validation are not established'],
+    tags: ['Python', 'FastAPI', 'Streamlit', 'scikit-learn', 'Retrieval', 'Vibration analysis'],
+    github: 'https://github.com/danielalugwe-eng/motor_pump_assistant',
   },
   {
     id: 'swiss-traffic',
     icon: <Map size={22} />,
     color: '#2dd4bf',
-    color2: '#818cf8',
-    status: 'End-to-End MLOps',
-    title: 'Switzerland Road Traffic MLOps',
-    subtitle: 'FEDRO/ASTRA 2025 — Romandy ADT Forecasting',
-    description:
-      'A complete production forecasting pipeline predicting Oct–Dec 2025 Average Daily Traffic (ADT) for 413K+ measuring stations across Switzerland, with a focus on the Romandy region. Built on FEDRO/ASTRA Annual Bulletin 2025 data — ingested into DuckDB, feature-engineered, trained with MLflow tracking, and validated through automated quality gates.',
-    highlights: [
-      'GradientBoosting best model — Oct: R²=0.9993, MAE=219, RMSE=756',
-      'Nov: R²=0.99993, MAE=150 | Dec: R²=0.999999, MAE=24',
-      'Top feature: adt_apr (0.248) + mean_adt_jan_sep (0.240) — seasonal dominance',
-      'Quality gates: R²>0.80, MAPE<15% per canton, <50% per station',
-      '159.8M total annual daily traffic across 413K stations analysed',
-      'Automated HTML report + DuckDB mart.predictions table',
-    ],
-    tags: ['MLflow', 'DuckDB', 'GradientBoosting', 'scikit-learn', 'Docker', 'pandas', 'RandomizedSearchCV'],
-    github: 'https://github.com/danielalugwe-eng/',
-    report: '/swiss-traffic-report-2025.pdf',
-    image: '/swiss-dashboard.png',
-  },
-  {
-    id: 'motor-pump-assistant',
-    icon: <Zap size={22} />,
-    color: '#ef4444',
-    color2: '#f59e0b',
-    status: 'MLOps + Monitoring',
-    title: 'Motor Pump Assistant',
-    subtitle: 'Predictive Maintenance for Machine Health',
-    description:
-      'A predictive maintenance workflow for motor and pump equipment that classifies healthy versus faulty vibration patterns, monitors drift, and supports retraining when live operating conditions begin to change.',
-    highlights: [
-      'End-to-end feature pipeline built from CWRU vibration data',
-      'Model comparison across Random Forest, Gradient Boosting, and SVM',
-      'Evidently-based drift detection and automated retraining checks',
-      'FastAPI backend plus Streamlit demo with Docker and Terraform support',
-    ],
-    tags: ['Python', 'FastAPI', 'Streamlit', 'Evidently', 'Docker', 'Terraform', 'Predictive Maintenance'],
-    github: 'https://github.com/danielalugwe-eng/motor_pump_assistant',
+    status: 'Independent project',
+    title: 'Swiss Traffic Analytics and ML Pipeline',
+    subtitle: 'Traffic data processing and station-level forecast checks',
+    description: 'I built a batch pipeline that prepares Swiss road-traffic files for analysis and modeling. DuckDB stores transformed data, and the project records model experiments and station/month quality checks. The committed evaluation report also makes a limitation visible: the November maximum station-error check failed its threshold.',
+    highlights: ['The reviewed experiment covers one annual bulletin; multi-year generalization is not established', 'No report download is shown because the PDF contents have not been reconciled with the evaluation'],
+    tags: ['Python', 'SQL', 'DuckDB', 'scikit-learn', 'Data quality'],
+    github: 'https://github.com/danielalugwe-eng/swiss_traffic_pipeline',
   },
   {
     id: 'asia-livability-ai',
     icon: <BarChart2 size={22} />,
     color: '#0ea5e9',
-    color2: '#22c55e',
-    status: 'Forecasting Dashboard',
+    status: 'Independent project',
     title: 'Asia Livability AI',
-    subtitle: 'Country Ranking, Comparison, and 5-Year Forecasting',
-    description:
-      'An end-to-end ML platform that predicts and compares livability scores for 49 Asian countries using World Bank, WHO, UNDP, and Yale EPI data, with an interactive dashboard for analysis, ranking, and future forecasts.',
-    highlights: [
-      'Full data pipeline from collection, harmonisation, imputation, and feature engineering',
-      'XGBoost and Random Forest models with Optuna tuning and time-series validation',
-      'Five-tab Streamlit dashboard for maps, country analysis, comparisons, forecasts, and data exploration',
-      'SHAP explainability plus 5-year forecasting with confidence intervals',
-    ],
-    tags: ['Python', 'XGBoost', 'Streamlit', 'Optuna', 'SHAP', 'DVC', 'Terraform'],
+    subtitle: 'Country indicators and configurable score exploration',
+    description: 'I built a data pipeline and dashboard for exploring country indicators and a configurable weighted livability score. The dashboard lets people compare inputs and view projections. The score changes with the chosen weights and with the coverage and handling of the underlying indicators.',
+    highlights: ['The repository includes time-based evaluation and data-quality test code', 'Runtime test outcomes and forecast results have not been independently verified; the score is exploratory, not an objective ranking'],
+    tags: ['Python', 'Streamlit', 'Data pipelines', 'Machine learning', 'Evaluation'],
     github: 'https://github.com/danielalugwe-eng/asia_livability_ai',
+  },
+  {
+    id: 'vancouver-traffic',
+    icon: <Database size={22} />,
+    color: '#8b5cf6',
+    status: 'Independent project',
+    title: 'Vancouver Traffic Analytics and Prediction',
+    subtitle: 'Traffic data workflow with BigQuery model outputs',
+    description: 'I built a traffic analytics and prediction workflow with code for layered data preparation and model training. The training asset reads BigQuery features and writes predictions and evaluation metrics back to BigQuery; it also includes code to upload versioned model artifacts to Cloud Storage.',
+    highlights: ['Cloud execution, scheduled runs, dashboard availability, and CI outcomes have not been verified', 'Describes code and configuration capabilities, not a currently running service'],
+    tags: ['Python', 'BigQuery', 'SQL', 'scikit-learn', 'Cloud Storage', 'Data pipelines'],
+    github: 'https://github.com/danielalugwe-eng/vancouver_traffic_pipeline',
   },
 ];
 
-const fade = {
-  hidden: { opacity: 0, y: 30 },
-  show:   { opacity: 1, y: 0 },
-};
+const fade = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0 } };
 
 export default function Projects() {
   return (
@@ -123,14 +69,14 @@ export default function Projects() {
             <span className="section-label">Featured Work</span>
             <h2 className="section-title">ML Projects</h2>
             <p className="section-sub">
-              Applied machine learning across computer vision, forecasting, decision
-              intelligence, and predictive maintenance with production-minded pipelines.
+              Independent projects across applied machine learning, data engineering,
+              retrieval, and Python applications.
             </p>
           </motion.div>
 
           <div className="projects-grid">
-            {PROJECTS.map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={i} />
+            {PROJECTS.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
         </motion.div>
@@ -139,7 +85,7 @@ export default function Projects() {
   );
 }
 
-function ProjectCard({ project: p, index }) {
+function ProjectCard({ project, index }) {
   return (
     <motion.article
       className="project-card"
@@ -150,68 +96,34 @@ function ProjectCard({ project: p, index }) {
       whileHover={{ y: -6 }}
     >
       <div className="project-card__top">
-        <div
-          className="project-icon"
-          style={{ background: p.color + '22', color: p.color }}
-        >
-          {p.icon}
+        <div className="project-icon" style={{ background: `${project.color}22`, color: project.color }}>
+          {project.icon}
         </div>
-        <span className="project-status" style={{ color: p.color, borderColor: p.color + '44', background: p.color + '11' }}>
-          {p.status}
+        <span className="project-status" style={{ color: project.color, borderColor: `${project.color}44`, background: `${project.color}11` }}>
+          {project.status}
         </span>
       </div>
 
-      <h3 className="project-title">{p.title}</h3>
-      <p className="project-subtitle">{p.subtitle}</p>
-      <p className="project-desc">{p.description}</p>
-
+      <h3 className="project-title">{project.title}</h3>
+      <p className="project-subtitle">{project.subtitle}</p>
+      <p className="project-desc">{project.description}</p>
       <ul className="project-highlights">
-        {p.highlights.map((h, i) => (
-          <li key={i}>
-            <span className="highlight-dot" style={{ background: p.color }} />
-            {h}
+        {project.highlights.map((highlight) => (
+          <li key={highlight}>
+            <span className="highlight-dot" style={{ background: project.color }} />
+            {highlight}
           </li>
         ))}
       </ul>
-
       <div className="project-tags">
-        {p.tags.map(t => <span key={t} className="tag">{t}</span>)}
+        {project.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
       </div>
-
-      {p.image && (
-        <div className="project-preview">
-          <img
-            src={p.image}
-            alt={`${p.title} dashboard preview`}
-            className="project-preview__img"
-            onError={e => { e.currentTarget.style.display = 'none'; }}
-          />
-          <div className="project-preview__overlay">
-            <span>Dashboard Preview</span>
-          </div>
-        </div>
-      )}
-
       <div className="project-actions">
-        <a href={p.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
+        <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
           <GitBranch size={15} /> Code
         </a>
-        {p.report && (
-          <a href={p.report} target="_blank" rel="noreferrer" className="btn btn-primary">
-            <FileText size={15} /> Full Report
-          </a>
-        )}
-        {p.demo && (
-          <a href={p.demo} target="_blank" rel="noreferrer" className="btn btn-primary">
-            <ExternalLink size={15} /> Demo
-          </a>
-        )}
       </div>
-
-      <div
-        className="project-card__glow"
-        style={{ background: `radial-gradient(circle at 50% 0%, ${p.color}22 0%, transparent 70%)` }}
-      />
+      <div className="project-card__glow" style={{ background: `radial-gradient(circle at 50% 0%, ${project.color}22 0%, transparent 70%)` }} />
     </motion.article>
   );
 }

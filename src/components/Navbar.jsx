@@ -35,7 +35,7 @@ export default function Navbar() {
       <div className="navbar-inner container">
         <button className="navbar-logo" onClick={() => go('#about')}>
           <Terminal size={18} />
-          <span>mlops.dev</span>
+          <span>danielalugwe.dev</span>
         </button>
 
         <ul className="navbar-links">
@@ -47,7 +47,7 @@ export default function Navbar() {
         </ul>
 
         <a
-          href="https://github.com/danielalugwe-eng/"
+          href="https://github.com/danielalugwe-eng"
           target="_blank"
           rel="noreferrer"
           className="navbar-cta btn btn-primary"
@@ -55,7 +55,7 @@ export default function Navbar() {
           GitHub
         </a>
 
-        <button className="navbar-burger" onClick={() => setOpen(o => !o)} aria-label="menu">
+        <button className="navbar-burger" onClick={() => setOpen(o => !o)} aria-label={open ? "Close menu" : "Open menu"}>
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
@@ -72,7 +72,7 @@ export default function Navbar() {
             {NAV_LINKS.map(l => (
               <button key={l.label} onClick={() => go(l.href)}>{l.label}</button>
             ))}
-            <a href="https://github.com/danielalugwe-eng/" target="_blank" rel="noreferrer" className="btn btn-primary">
+            <a href="https://github.com/danielalugwe-eng" target="_blank" rel="noreferrer" className="btn btn-primary">
               GitHub
             </a>
           </motion.div>
