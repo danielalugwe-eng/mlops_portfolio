@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import './Stack.css';
 
 const CATEGORIES = [
-  { label: 'Languages and data', color: '#6366f1', items: ['Python', 'SQL', 'DuckDB'] },
+  { label: 'Languages and data', color: '#6366f1', items: ['Python', 'SQL', 'DuckDB', 'PostgreSQL'] },
   { label: 'Machine learning', color: '#2dd4bf', items: ['scikit-learn', 'Model evaluation', 'Time-based validation'] },
-  { label: 'Application development', color: '#f59e0b', items: ['FastAPI', 'Streamlit', 'Retrieval with source references'] },
+  { label: 'Application development', color: '#f59e0b', items: ['FastAPI', 'React', 'TypeScript', 'Streamlit', 'Retrieval with source references'] },
   { label: 'Experimentation and operations', color: '#4ade80', items: ['Data-quality checks', 'Drift-report code'] },
 ];
 

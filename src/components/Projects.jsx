@@ -1,8 +1,40 @@
 import { motion } from 'framer-motion';
-import { GitBranch, Zap, BarChart2, Map, Database } from 'lucide-react';
+import { ExternalLink, GitBranch, MessageSquare, Zap, BarChart2, Map, Database } from 'lucide-react';
 import './Projects.css';
 
 const PROJECTS = [
+  {
+    id: 'juniper-harbor',
+    icon: <MessageSquare size={22} />,
+    color: '#22c55e',
+    status: 'Demo with test films',
+    title: 'Juniper & Harbor: AI Customer Resolutions',
+    subtitle: 'Customer support where people approve every refund',
+    description: 'A customer support platform for two fictional online shops: storefront, support chat, staff desk and manager control room. The chat looks up orders and explains approved rules, but it cannot approve or pay a refund. Each refund needs three people.',
+    highlights: ['All 33 filmed checks passed on 29 December 2026, and 18 of 18 attacks on the chat were stopped', 'The chat follows fixed rules; a local AI model that sorts requests is optional', 'Shops, customers and payments are fictional, and it is not a live service'],
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Playwright'],
+    github: 'https://github.com/danielalugwe-eng/ai_customer_resolutions_agent',
+    demo: 'https://juniper-harbor-review.vercel.app',
+    demoLabel: 'Test films',
+    image: '/projects/juniper-harbor.webp',
+    imageAlt: 'Staff desk with a customer chat: the assistant declines a refund demand and saves the request for a person',
+  },
+  {
+    id: 'asia-livability',
+    icon: <BarChart2 size={22} />,
+    color: '#0ea5e9',
+    status: 'Live',
+    title: 'Asia Livability',
+    subtitle: 'Know before you go: 47 countries and territories',
+    description: 'A website for people thinking of living in or visiting Asia. It scores 47 countries and territories from 0 to 100, then lets readers choose what matters to them and see countries and cities that fit, with costs, weather, food, travel warnings and a five-year forecast.',
+    highlights: ['In tests on past years the forecast was off by 1.30 points on average, against 1.73 for assuming no change', '62% of the values behind the 2025 score are carried forward from 2022 to 2024, and the site says so', 'Built with Claude, an AI coding assistant, under my direction; no human expert has checked the country texts'],
+    tags: ['Python', 'pandas', 'scikit-learn', 'TypeScript', 'React', 'Three.js'],
+    github: 'https://github.com/danielalugwe-eng/asia_livability_ai',
+    demo: 'https://asia-livability.vercel.app',
+    demoLabel: 'Live site',
+    image: '/projects/asia-livability.webp',
+    imageAlt: 'Asia Livability home page: a 3D globe of Asia coloured by score, beside sliders and a ranked list',
+  },
   {
     id: 'motor-pump-assistant',
     icon: <Zap size={22} />,
@@ -26,18 +58,6 @@ const PROJECTS = [
     highlights: ['The reviewed experiment covers one annual bulletin; multi-year generalization is not established', 'No report download is shown because the PDF contents have not been reconciled with the evaluation'],
     tags: ['Python', 'SQL', 'DuckDB', 'scikit-learn', 'Data quality'],
     github: 'https://github.com/danielalugwe-eng/swiss_traffic_pipeline',
-  },
-  {
-    id: 'asia-livability-ai',
-    icon: <BarChart2 size={22} />,
-    color: '#0ea5e9',
-    status: 'Independent project',
-    title: 'Asia Livability AI',
-    subtitle: 'Country indicators and configurable score exploration',
-    description: 'I built a data pipeline and dashboard for exploring country indicators and a configurable weighted livability score. The dashboard lets people compare inputs and view projections. The score changes with the chosen weights and with the coverage and handling of the underlying indicators.',
-    highlights: ['The repository includes time-based evaluation and data-quality test code', 'Runtime test outcomes and forecast results have not been independently verified; the score is exploratory, not an objective ranking'],
-    tags: ['Python', 'Streamlit', 'Data pipelines', 'Machine learning', 'Evaluation'],
-    github: 'https://github.com/danielalugwe-eng/asia_livability_ai',
   },
   {
     id: 'vancouver-traffic',
@@ -67,7 +87,7 @@ export default function Projects() {
         >
           <motion.div variants={fade}>
             <span className="section-label">Featured Work</span>
-            <h2 className="section-title">ML Projects</h2>
+            <h2 className="section-title">AI and ML Projects</h2>
             <p className="section-sub">
               Independent projects across applied machine learning, data engineering,
               retrieval, and Python applications.
@@ -107,6 +127,11 @@ function ProjectCard({ project, index }) {
       <h3 className="project-title">{project.title}</h3>
       <p className="project-subtitle">{project.subtitle}</p>
       <p className="project-desc">{project.description}</p>
+      {project.image && (
+        <div className="project-preview">
+          <img src={project.image} alt={project.imageAlt} width={1280} height={800} loading="lazy" className="project-preview__img" />
+        </div>
+      )}
       <ul className="project-highlights">
         {project.highlights.map((highlight) => (
           <li key={highlight}>
@@ -119,6 +144,11 @@ function ProjectCard({ project, index }) {
         {project.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
       </div>
       <div className="project-actions">
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-primary">
+            <ExternalLink size={15} /> {project.demoLabel}
+          </a>
+        )}
         <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
           <GitBranch size={15} /> Code
         </a>
