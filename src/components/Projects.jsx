@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, GitBranch, MessageSquare, Zap, BarChart2, Map, Database } from 'lucide-react';
+import { ExternalLink, GitBranch, MessageSquare, Zap, BarChart2, Map } from 'lucide-react';
 import './Projects.css';
 
 const PROJECTS = [
@@ -58,18 +58,6 @@ const PROJECTS = [
     highlights: ['The reviewed experiment covers one annual bulletin; multi-year generalization is not established', 'No report download is shown because the PDF contents have not been reconciled with the evaluation'],
     tags: ['Python', 'SQL', 'DuckDB', 'scikit-learn', 'Data quality'],
     github: 'https://github.com/danielalugwe-eng/swiss_traffic_pipeline',
-  },
-  {
-    id: 'vancouver-traffic',
-    icon: <Database size={22} />,
-    color: '#8b5cf6',
-    status: 'Independent project',
-    title: 'Vancouver Traffic Analytics and Prediction',
-    subtitle: 'Traffic data workflow with BigQuery model outputs',
-    description: 'I built a traffic analytics and prediction workflow with code for layered data preparation and model training. The training asset reads BigQuery features and writes predictions and evaluation metrics back to BigQuery; it also includes code to upload versioned model artifacts to Cloud Storage.',
-    highlights: ['Cloud execution, scheduled runs, dashboard availability, and CI outcomes have not been verified', 'Describes code and configuration capabilities, not a currently running service'],
-    tags: ['Python', 'BigQuery', 'SQL', 'scikit-learn', 'Cloud Storage', 'Data pipelines'],
-    github: 'https://github.com/danielalugwe-eng/vancouver_traffic_pipeline',
   },
 ];
 
