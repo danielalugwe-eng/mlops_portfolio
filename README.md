@@ -1,16 +1,27 @@
-# React + Vite
+# Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The source of my second portfolio site, which presents selected AI, machine-learning and data projects.
 
-Currently, two official plugins are available:
+**[Open the site](https://mlops-portfolio-peach.vercel.app)** · [Main portfolio](https://ai-sigma-three-48.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Stack:** React 19 · Vite · Framer Motion · Vercel
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+git clone https://github.com/danielalugwe-eng/mlops_portfolio.git
+cd mlops_portfolio
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+`npm run build` creates the production version, and `npm run lint` checks the code.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `src/components/` | Navigation, introduction, projects, toolkit and contact sections |
+| `public/` | Images and icons |
+
+To add a project, edit the `PROJECTS` list in `src/components/Projects.jsx`.
